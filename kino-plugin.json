@@ -1,0 +1,116 @@
+{
+  "id": "ultima-sync",
+  "name": "Ultima Sync",
+  "version": "1.0.0",
+  "apiVersion": 14,
+  "entry": "plugin.js",
+  "description": "Sincroniza tus aparatos de Kino instantáneamente usando tu propia base de datos Firebase Realtime Database (compatible con las reglas de Ultima Sync de CloudStream).",
+  "author": "Comunidad Kino",
+  "hosts": [
+    "example.invalid"
+  ],
+  "fetchHosts": "any",
+  "capabilities": [
+    "syncProvider",
+    "screen"
+  ],
+  "settings": [
+    {
+      "key": "needs",
+      "type": "help",
+      "title": "Qué necesitas (igual que Ultima Sync)",
+      "titleEn": "What you need (same as Ultima Sync)",
+      "body": "Tres datos de tu proyecto gratuito en Firebase:\n- URL de tu Realtime Database (ej. https://tu-proyecto-default-rtdb.firebaseio.com)\n- Tu Sync Key (mínimo 16 caracteres; úsala igual en todos tus aparatos)\n- Nombre de este aparato (ej. TV Sala o Mi Teléfono)\n\nReglas de seguridad en Firebase → Realtime Database → Rules:\n{ \"rules\": { \"sync\": { \"$syncKey\": { \".read\": true, \".write\": true } } } }",
+      "bodyEn": "Three things from your free Firebase project:\n- Your Realtime Database URL (e.g. https://your-project-default-rtdb.firebaseio.com)\n- Your Sync Key (at least 16 characters; use the same one on every device)\n- Name of this device (e.g. Living Room TV or My Phone)\n\nSecurity rules in Firebase → Realtime Database → Rules:\n{ \"rules\": { \"sync\": { \"$syncKey\": { \".read\": true, \".write\": true } } } }",
+      "devices": [
+        "phone"
+      ]
+    },
+    {
+      "key": "guide",
+      "type": "link",
+      "label": "Abrir consola de Firebase",
+      "labelEn": "Open Firebase Console",
+      "url": "https://console.firebase.google.com/",
+      "devices": [
+        "phone"
+      ]
+    },
+    {
+      "key": "ultimaGuide",
+      "type": "link",
+      "label": "Guía de Ultima Sync",
+      "labelEn": "Ultima Sync guide",
+      "url": "https://github.com/phisher98/cloudstream-extensions-phisher/blob/master/docs/ULTIMA_SYNC_SETUP.md",
+      "devices": [
+        "phone"
+      ]
+    },
+    {
+      "key": "firebaseUrl",
+      "label": "URL de Firebase Realtime Database",
+      "labelEn": "Firebase Realtime Database URL",
+      "type": "text",
+      "hint": "https://tu-proyecto-default-rtdb.firebaseio.com",
+      "hintEn": "https://your-project-default-rtdb.firebaseio.com",
+      "devices": [
+        "phone"
+      ]
+    },
+    {
+      "key": "syncKey",
+      "label": "Sync Key (clave secreta)",
+      "labelEn": "Sync Key (secret key)",
+      "type": "password",
+      "hint": "Genera una clave larga o pega la misma de tus otros aparatos",
+      "hintEn": "Generate a long key or paste the same one from your other devices",
+      "devices": [
+        "phone"
+      ]
+    },
+    {
+      "key": "deviceName",
+      "label": "Nombre de este aparato",
+      "labelEn": "This device's name",
+      "type": "text",
+      "hint": "Ej: TV Sala, Teléfono Principal",
+      "hintEn": "E.g. Living Room TV, Main Phone"
+    },
+    {
+      "key": "status",
+      "label": "Estado",
+      "labelEn": "Status",
+      "type": "status"
+    },
+    {
+      "key": "check",
+      "label": "Probar conexión y sincronización",
+      "labelEn": "Test connection and sync",
+      "type": "action"
+    }
+  ],
+  "sync": {
+    "mode": "realtime",
+    "pullEveryMs": 30000,
+    "pushDebounceMs": 5000,
+    "maxBlobBytes": 4194304,
+    "keySecret": "syncKey",
+    "provision": [
+      "firebaseUrl",
+      "syncKey",
+      "deviceName"
+    ]
+  },
+  "screen": {
+    "label": "Ultima Sync",
+    "labelEn": "Ultima Sync",
+    "opensFrom": [
+      "settings"
+    ],
+    "settingsIn": "screen",
+    "settingsButton": {
+      "label": "Configurar",
+      "labelEn": "Set up"
+    }
+  }
+}

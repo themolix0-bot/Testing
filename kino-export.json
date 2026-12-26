@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "exportedAt": "2026-12-26T11:36:26.420Z",
+  "pluginId": "ultima-sync",
+  "name": "Ultima Sync",
+  "version": "1.0.0",
+  "originalAddress": null,
+  "kinoVersion": "kit-dev",
+  "files": {
+    "kino-plugin.json": "6ef60c849ab96c48a730163976082259ec59e718d21f98a4642bfc21cdff289f",
+    "plugin.js": "52b67ba8703fbca941e43691b0f26fffeefdc02427b4041303d6fe547a01148a"
+  }
+}
